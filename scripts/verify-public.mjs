@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const out=new URL('../dist-public/',import.meta.url);
+const f=path=>readFile(new URL(path,out),'utf8');
+const config=JSON.parse(await readFile(new URL('../src/site.config.json',import.meta.url),'utf8'));
+const origin=new URL(process.env.SITE_ORIGIN||config.siteOrigin).origin;
+const home=await f('index.html');
+assert.doesNotMatch(home,/name="robots"[^>]*noindex|Greater Philadelphia/i);
+assert.match(home,/<h1 id=\"title\">Websites for independent businesses<\/h1>/);
+assert.match(await f('robots.txt'),/Allow: \/\n/);
+assert.match(await f('robots.txt'),new RegExp('Sitemap: '+origin.replace(/\./g,'\\.')+'/sitemap\\.xml'));
+for(const slug of ['porch-and-pipe','fieldline']){
+  assert.match(home,new RegExp('href="demos/'+slug+'/index.html"'));
+  assert.match(await f('demos/'+slug+'/index.html'),/name="robots"[^>]*noindex/);
+}
+for(const page of ['404.html','pay.html','privacy.html','terms.html'])assert.match(await f(page),/name="robots"[^>]*noindex/,page);
+for(const page of ['privacy.html','terms.html'])assert.match(await f(page),/Draft, needs review\./,page);
+const headers=await f('_headers');
+const global=headers.split('/demos/*')[0];
+assert.doesNotMatch(global,/X-Robots-Tag/);
+for(const h of ['Content-Security-Policy','X-Content-Type-Options','Referrer-Policy','Permissions-Policy','X-Frame-Options'])assert.match(global,new RegExp(h+':'));
+for(const p of ['/demos/*','/404.html','/pay.html','/privacy.html','/terms.html'])assert.ok(headers.includes(p+'\n  X-Robots-Tag: noindex'),p);
+assert.ok(home.includes('<link rel="canonical" href="'+origin+'/">'));
+assert.ok(home.includes('<meta property="og:url" content="'+origin+'/">'));
+assert.ok(home.includes('<meta property="og:image" content="'+origin+'/img/og-image.png">'));
+for(const p of ['og:title','og:description','og:type','og:site_name'])assert.match(home,new RegExp('property="'+p+'" content="[^"]+"'));
+assert.match(home,/name="twitter:card" content="summary_large_image"/);
+const sitemap=await f('sitemap.xml');
+assert.match(sitemap,/^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),[origin+'/']);
+const png=await readFile(new URL('img/og-image.png',out));
+assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
+await assert.rejects(readFile(new URL('site.config.json',out)));
+await assert.rejects(readFile(new URL('test-mode.js',out)));
+assert.ok(headers.includes('connect-src '+origin+'/api/quote;'),'The page may contact only the quote route');
+assert.doesNotMatch(home,/test-mode/);
+console.log('Public homepage, canonical, Open Graph, sitemap, robots, draft and demo noindex, and scoped security headers passed.');

@@ -1,0 +1,11 @@
+dist/
+.preview/
+node_modules/
+qa/raw/
+.DS_Store
+.env
+.env.*
+dist-public/
+dist-states/
+design/renders/
+__pycache__/

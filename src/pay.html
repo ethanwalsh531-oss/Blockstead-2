@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment links | Blockstead</title>
+<meta name="description" content="Stripe payment links for Blockstead clients with a signed scope: project deposits, final payments and monthly care.">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/touch-icon.png"><script src="reveal.js"></script><link rel="stylesheet" href="site.css"><script src="nav.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Blockstead home"><svg class="mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="9"/><g class="face-top"><path d="M8 23 32 10 56 23 32 36Z"/></g><g class="face-left"><path d="M8 23V43L32 56V36"/></g><g class="face-right"><path d="M56 23V43L32 56"/></g></svg><span class="word">blockstead</span></a>
+    <div class="nav-end">
+      <nav class="nav-links" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#services">Services</a>{{#pricing}}<a href="index.html#pricing">Pricing</a>{{/pricing}}</nav>
+      <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="index.html#work">Work</a><a href="index.html#services">Services</a>{{#pricing}}<a href="index.html#pricing">Pricing</a>{{/pricing}}<a href="index.html#faq">Questions</a></nav></details>
+      <a class="nav-cta" href="index.html#quote">Request a quote</a>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="doc">
+  <div class="shell doc-inner wide">
+    <h1>Payment links</h1>
+    <p class="doc-lead">Use these only after you’ve signed a written scope with Blockstead. Each link opens Stripe’s secure checkout; Blockstead never sees your card number. Custom quotes are billed by a Stripe invoice sent to your email instead.</p>
+    <div class="pay-grid" id="links">
+      <section class="pay-card" aria-labelledby="pay-base"><h2 id="pay-base">Base</h2><p>{{#pricing}}{{price:starter}} total, paid{{/pricing}}{{^pricing}}Paid{{/pricing}} in two halves.</p>{{link:starterDeposit|Pay Base deposit (50%)|button}}{{link:starterFinal|Pay Base final payment (50%)|button}}</section>
+      <section class="pay-card" aria-labelledby="pay-growth"><h2 id="pay-growth">Growth</h2><p>{{#pricing}}{{price:growth}} total, paid{{/pricing}}{{^pricing}}Paid{{/pricing}} in two halves.</p>{{link:growthDeposit|Pay Growth deposit (50%)|button}}{{link:growthFinal|Pay Growth final payment (50%)|button}}</section>
+      <section class="pay-card" aria-labelledby="pay-care"><h2 id="pay-care">Care</h2><p>{{#pricing}}{{price:care}} a month, billed{{/pricing}}{{^pricing}}Billed{{/pricing}} monthly by card.</p>{{link:carePlan|Start monthly Care|button}}{{link:customerPortal|Manage billing or cancel|button}}</section>
+    </div>
+    <p class="doc-meta">{{#inbox}}Questions before you pay? Email <a href="mailto:{{email}}">{{email}}</a>.{{/inbox}}{{^inbox}}Questions before you pay? Ask through <a href="index.html#quote">our contact form</a>.{{/inbox}}</p>
+  </div>
+</main>
+<footer class="footer"><div class="shell footer-inner"><a href="index.html" class="wordmark">blockstead</a><nav class="footer-links" aria-label="Footer"><a href="index.html#how">How we work</a><a href="index.html#faq">Questions</a>{{#payments}}<a href="pay.html">Payment links</a>{{/payments}}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="index.html">Home</a></nav></div></footer>
+</body>
+</html>
