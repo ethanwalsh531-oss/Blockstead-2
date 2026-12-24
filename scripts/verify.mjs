@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { lstat, readFile } from 'node:fs/promises';
 import { serveStatic } from './serve-static.mjs';
 import { publicInbox } from './render.mjs';
+import { approvedStudies } from './case-studies.mjs';
+const studies=await approvedStudies(new URL('../src/',import.meta.url)),clientSites=studies.map(s=>s.url);
 const config=JSON.parse(await readFile(new URL('../src/site.config.json',import.meta.url),'utf8')),inbox=publicInbox(config.contact),pricing=config.showPricing!==false;
-const files=['index.html','questions.html','pay.html','privacy.html','terms.html','demos/porch-and-pipe/index.html','demos/fieldline/index.html','404.html'];
+const files=['index.html','questions.html','pay.html','privacy.html','terms.html','demos/porch-and-pipe/index.html','demos/fieldline/index.html','404.html',...studies.map(s=>'work/'+s.slug+'.html')];
 const stripeHref=/^https:\/\/(buy|billing)\.stripe\.com\/[A-Za-z0-9_/-]+$/;
 const titles=new Set(), descriptions=new Set();
 const hrefPattern=/\b(?:href|src)="([^"]+)"/g;
@@ -20,9 +22,10 @@ for(const name of files) {
   assert.ok(title&&description,name+' needs a title and description');
   assert.ok(!titles.has(title)&&!descriptions.has(description),name+' title and description must be unique');
   titles.add(title);descriptions.add(description);
-  assert.doesNotMatch(text,/https?:\/\/(?!www\.w3\.org|(?:buy|billing)\.stripe\.com\/)|https?: |\/\/www\.(?!w3\.org)|https?:\/\/[^" ]+javascript:|<script[^>]*>(?!<)|test-mode\.js|\sonclick=/i,name);
+  assert.doesNotMatch(clientSites.reduce((t,u)=>t.replaceAll('href="'+u+'"',''),text),/https?:\/\/(?!www\.w3\.org|(?:buy|billing)\.stripe\.com\/)|https?: |\/\/www\.(?!w3\.org)|https?:\/\/[^" ]+javascript:|<script[^>]*>(?!<)|test-mode\.js|\sonclick=/i,name);
   for(const [_,to] of text.matchAll(hrefPattern)) {
     if(to.startsWith('https://')){
+      if(name.startsWith('work/')&&clientSites.includes(to))continue;
       assert.match(to,stripeHref,name+' -> '+to);
       continue;
     }
@@ -56,12 +59,12 @@ for(const q of ['How long','What do you need from me','Can you use the domain','
 assert.equal((await readFile(new URL('404.html',dist),'utf8')).includes('/#work'),true);assert.match(html,/href="privacy\.html"/);assert.match(html,/href="terms\.html"/);
 for(const page of ['privacy.html','terms.html'])assert.match(await readFile(new URL(page,dist),'utf8'),/<p class="draft-banner"[^>]*><strong>Draft, needs review\.<\/strong>/,page);
 assert.match(await readFile(new URL('pay.html',dist),'utf8'),/id="links"/);
-await assert.rejects(lstat(new URL('site.config.json',dist)),'site.config.json must not be published');
+for(const f of ['site.config.json','case-studies.json','case-study.template.html'])await assert.rejects(lstat(new URL(f,dist)),f+' must not be published');
 // Company voice only: no personal name, address or first-person founder language anywhere a visitor or crawler can read.
 for(const name of [...files,'site.css','nav.js','quote.js','reveal.js','robots.txt','mark.svg','favicon.svg','demos/porch-and-pipe/inquiry.js','demos/fieldline/planner.js']){
   const text=await readFile(new URL(name,dist),'utf8');
   assert.doesNotMatch(text,/ethan|walsh/i,name+' names a person');
-  if(name.endsWith('.html')&&!name.startsWith('demos/'))assert.doesNotMatch(text.replace(/<div class="answers"[^>]*>[\s\S]*?<\/main>/g,s=>s.replace(/<h2>.*?<\/h2>/g,' ')).replace(/<[^>]+>/g,' '),/\b(I|I’m|I’ll|I’ve|my|founder)\b/,name+' uses first-person singular');
+  if(name.endsWith('.html')&&!name.startsWith('demos/'))assert.doesNotMatch(text.replace(/<blockquote>[\s\S]*?<\/blockquote>/g,' ').replace(/<div class="answers"[^>]*>[\s\S]*?<\/main>/g,s=>s.replace(/<h2>.*?<\/h2>/g,' ')).replace(/<[^>]+>/g,' '),/\b(I|I’m|I’ll|I’ve|my|founder)\b/,name+' uses first-person singular');
 }
 // White, black and one warm color on the agency pages. Every neutral is a true gray; the rest is success and error feedback.
 for(const [hex] of css.matchAll(/#[0-9a-f]{3,8}\b/gi)){

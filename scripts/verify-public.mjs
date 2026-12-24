@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { approvedStudies } from './case-studies.mjs';
 const out=new URL('../dist-public/',import.meta.url);
 const f=path=>readFile(new URL(path,out),'utf8');
 const config=JSON.parse(await readFile(new URL('../src/site.config.json',import.meta.url),'utf8'));
 const origin=new URL(process.env.SITE_ORIGIN||config.siteOrigin).origin;
-const home=await f('index.html');
+const home=await f('index.html'),studies=await approvedStudies(new URL('../src/',import.meta.url));
 assert.doesNotMatch(home,/name="robots"[^>]*noindex|Greater Philadelphia/i);
 assert.match(home,/<h1 id=\"title\">We make websites for businesses that answer their own phone<\/h1>/);
 assert.match(await f('robots.txt'),/Allow: \/\n/);
@@ -27,7 +28,8 @@ for(const p of ['og:title','og:description','og:type','og:site_name'])assert.mat
 assert.match(home,/name="twitter:card" content="summary_large_image"/);
 const sitemap=await f('sitemap.xml');
 assert.match(sitemap,/^<\?xml version="1\.0" encoding="UTF-8"\?>/);
-assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),[origin+'/',origin+'/questions.html']);
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),[origin+'/',origin+'/questions.html',...studies.map(s=>origin+'/work/'+s.slug+'.html')]);
+for(const s of studies)assert.doesNotMatch(await f('work/'+s.slug+'.html'),/name="robots"/);
 const questions=await f('questions.html');assert.doesNotMatch(questions,/name="robots"/);assert.ok(questions.includes('<link rel="canonical" href="'+origin+'/questions.html">'));
 const png=await readFile(new URL('img/og-image.png',out));
 assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);

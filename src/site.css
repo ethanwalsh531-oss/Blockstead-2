@@ -96,6 +96,21 @@ strong,b{font-weight:400}
 .caption .link{margin-top:-.45rem}
 .aside{padding-block:var(--gap);font-family:var(--display);font-size:clamp(1.7rem,3.3vw,3.4rem);line-height:1.18;letter-spacing:-.014em;text-wrap:balance}
 
+.project+.project{margin-top:var(--gap)}
+
+/* A client case study */
+.study-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 48px;align-items:end;padding-block:clamp(36px,4.6vw,88px) clamp(36px,3.6vw,64px)}
+.study-head h1{grid-column:1/-1}
+.study-head p{font-size:1.2rem}
+.study-image{width:100%}
+.study-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,96px) clamp(32px,6vw,110px);padding-block:var(--gap)}
+.study-body section p{max-width:38rem;margin-top:14px;font-size:1.12rem}
+.study-body section .terms{font-size:1rem}
+.study-body blockquote{grid-column:1/-1;max-width:62rem;margin:0}
+.study-body blockquote p{font-family:var(--display);font-size:clamp(1.7rem,3.3vw,3.4rem);line-height:1.18;letter-spacing:-.014em;text-wrap:balance}
+.study-body blockquote footer{margin-top:20px}
+.study-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-bottom:var(--gap)}
+
 /* Pricing */
 .pricing{padding-top:var(--gap)}
 .pricing h2{margin-bottom:clamp(28px,3.4vw,56px)}
@@ -204,7 +219,7 @@ strong,b{font-weight:400}
 @media (max-width:760px){
   .nav .nav-links{display:none}
   .menu{display:block}
-  .pay-grid,.answers{grid-template-columns:minmax(0,1fr)}
+  .pay-grid,.answers,.study-head,.study-body{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
   :root{font-size:17px}

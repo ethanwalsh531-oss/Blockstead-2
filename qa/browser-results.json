@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24T01:01:39.285Z",
+  "date": "2026-12-24T01:06:00.690Z",
   "browser": "159.0.8154.112",
   "axe": {
     "quote-errors": {
@@ -105,7 +105,7 @@
   },
   "scrolling": {
     "homeDesktop": {
-      "screens": 5.9
+      "screens": 5.8
     },
     "home": {
       "mobileScreens": 6.8
@@ -151,22 +151,10 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 54,
-        "lcpMs": 956,
-        "cls": 0,
-        "tbtMs": 0,
-        "kilobytes": 325,
-        "formFactor": "mobile",
-        "throttlingMethod": "simulate"
-      },
-      {
-        "performance": 100,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 54,
         "lcpMs": 955,
         "cls": 0,
         "tbtMs": 0,
-        "kilobytes": 325,
+        "kilobytes": 326,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
       },
@@ -175,10 +163,22 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 54,
-        "lcpMs": 908,
+        "lcpMs": 950,
         "cls": 0,
         "tbtMs": 0,
-        "kilobytes": 325,
+        "kilobytes": 326,
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 54,
+        "lcpMs": 956,
+        "cls": 0,
+        "tbtMs": 0,
+        "kilobytes": 326,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
       }
@@ -189,9 +189,9 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 1133,
+        "lcpMs": 1140,
         "cls": 0.001,
-        "tbtMs": 37,
+        "tbtMs": 19,
         "kilobytes": 82,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
@@ -201,7 +201,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 1129,
+        "lcpMs": 1132,
         "cls": 0.001,
         "tbtMs": 0,
         "kilobytes": 82,
@@ -213,9 +213,9 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 1130,
+        "lcpMs": 1128,
         "cls": 0.001,
-        "tbtMs": 0,
+        "tbtMs": 4,
         "kilobytes": 82,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
@@ -227,7 +227,19 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 2185,
+        "lcpMs": 2181,
+        "cls": 0,
+        "tbtMs": 3,
+        "kilobytes": 558,
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 58,
+        "lcpMs": 2182,
         "cls": 0,
         "tbtMs": 0,
         "kilobytes": 558,
@@ -239,19 +251,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 2190,
-        "cls": 0,
-        "tbtMs": 0,
-        "kilobytes": 558,
-        "formFactor": "mobile",
-        "throttlingMethod": "simulate"
-      },
-      {
-        "performance": 99,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 58,
-        "lcpMs": 2186,
+        "lcpMs": 2194,
         "cls": 0,
         "tbtMs": 0,
         "kilobytes": 558,

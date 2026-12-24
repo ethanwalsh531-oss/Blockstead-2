@@ -1,4 +1,5 @@
 import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { renderStudies } from './case-studies.mjs';
 
 const stripeLink = /^https:\/\/(buy|billing)\.stripe\.com\/[A-Za-z0-9_/-]+$/;
 const escape = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -24,7 +25,7 @@ export function publicInbox({ email = '', verified = false } = {}) {
 }
 
 /**
- * Fill every built page from the config, then drop the config file from the output.
+ * Add the approved case studies, fill every built page from the config, then drop the config file from the output. Returns the case study paths.
  * {{price:key}} plain text, {{figure:key}} for large type  {{link:key|Label|class}}  {{email}}  {{#flag}}shown when on{{/flag}}  {{^flag}}shown when off{{/flag}}
  */
 export async function render(out, config, origin = config.siteOrigin) {
@@ -32,6 +33,7 @@ export async function render(out, config, origin = config.siteOrigin) {
   const isLive = l => Boolean(l.url && !l.placeholder);
   const links = Object.entries(config.paymentLinks).filter(([k]) => !k.startsWith('_'));
   const flags = { pricing: config.showPricing !== false, inbox: Boolean(inbox), payments: links.some(([, l]) => isLive(l)) };
+  const studies = await renderStudies(out);
   const pages = (await readdir(out, { recursive: true })).filter(f => f.endsWith('.html'));
   for (const page of pages) {
     const file = new URL(page, out);
@@ -62,4 +64,5 @@ export async function render(out, config, origin = config.siteOrigin) {
   const headers = new URL('_headers', out);
   await writeFile(headers, (await readFile(headers, 'utf8')).replace('{{quote-route}}', checkOrigin(origin) + '/api/quote'));
   await rm(new URL('site.config.json', out), { force: true });
+  return studies;
 }

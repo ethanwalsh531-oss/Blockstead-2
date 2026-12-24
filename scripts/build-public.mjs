@@ -8,7 +8,7 @@ await cp(new URL('src/',base),out,{recursive:true});
 const config=await loadConfig(base);
 // Origin for canonical, Open Graph and sitemap URLs: SITE_ORIGIN wins, otherwise siteOrigin in src/site.config.json.
 const origin=checkOrigin(process.env.SITE_ORIGIN||config.siteOrigin);
-await render(out,config,origin);
+const studies=await render(out,config,origin);
 const file=new URL('index.html',out);
 const preview=await readFile(file,'utf8');
 const head='<link rel="canonical" href="'+origin+'/"><meta property="og:url" content="'+origin+'/">';
@@ -17,11 +17,14 @@ const home=preview
   .replace('<meta property="og:image" content="img/og-image.png">','<meta property="og:image" content="'+origin+'/img/og-image.png">');
 if(!home.includes(head)||!home.includes(origin+'/img/og-image.png'))throw new Error('Public homepage head was not updated.');
 await writeFile(file,home);
-// The questions page is public too.
-const more=new URL('questions.html',out);
-await writeFile(more,(await readFile(more,'utf8')).replace('<meta name="robots" content="noindex, nofollow, noarchive">','<link rel="canonical" href="'+origin+'/questions.html">'));
+// The questions page and approved case studies are public too.
+const open=['questions.html',...studies];
+for(const path of open){
+  const page=new URL(path,out);
+  await writeFile(page,(await readFile(page,'utf8')).replace('<meta name="robots" content="noindex, nofollow, noarchive">','<link rel="canonical" href="'+origin+'/'+path+'">'));
+}
 await writeFile(new URL('robots.txt',out),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
-await writeFile(new URL('sitemap.xml',out),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>'+origin+'/</loc></url>\n  <url><loc>'+origin+'/questions.html</loc></url>\n</urlset>\n');
+await writeFile(new URL('sitemap.xml',out),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>'+origin+'/</loc></url>\n  '+open.map(p=>'<url><loc>'+origin+'/'+p+'</loc></url>').join('\n  ')+'\n</urlset>\n');
 const headerPath=new URL('_headers',out);
 const headers=(await readFile(headerPath,'utf8')).replace(/^  X-Robots-Tag:.*\n/m,'');
 const noindex='\n  X-Robots-Tag: noindex, nofollow, noarchive\n';

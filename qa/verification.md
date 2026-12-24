@@ -13,6 +13,7 @@ December 23, 2026. Node 22.24.0, Chromium 159.0.8154.112, Playwright 1.65.2, axe
 | Logo reveal | 560 ms, once per visit. Skipped for reload, internal links, section links, reduced motion, blocked storage and no JavaScript. Ends pixel-identical to the finished logo. |
 | Quote form | Through the real endpoint code with a stand-in mail service: not connected, refused, rate limited, server timeout, page timeout, offline, dropped connection, unexpected 200 and 202 answers, missing route, repeat presses, accepted, reset. Green appears only on acceptance. |
 | Endpoint in Cloudflare's local runtime | Checked December 22 with simulated email: accepted, wrong-origin block and rate limit. The endpoint has not changed since. |
+| Case studies | Only approved entries are built. Gaps and results without a source stop the build. Client text is shown as plain text. Layout viewed at 1440 and 390 px with a sample that is not in the repo. |
 | Example sites | Prefill, edit, back, reset, refresh clears everything, HTML typed as text stays text, nothing sent |
 | Without JavaScript | All pages readable and linked. Forms are inactive with a short explanation. |
 | Preferences | Reduced motion, reduced transparency and forced colors |

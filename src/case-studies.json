@@ -1,0 +1,18 @@
+{
+  "_readme": "Real client work. Nothing here is public until approved is true. See “Add a case study” in the README. Newest first.",
+  "_example": {
+    "slug": "short-name-for-the-address",
+    "approved": false,
+    "approvedBy": "Who at the client said yes in writing, and when. Not shown on the site, but visible in the repository.",
+    "client": "Business name, spelled their way",
+    "kind": "What they do and where, like: Bakery in Manayunk",
+    "url": "https://their-live-site.com",
+    "summary": "One or two sentences for the homepage: what was in a customer’s way, and what changed.",
+    "problem": "What customers or the owner struggled with before.",
+    "work": "What we designed and built, and why.",
+    "result": { "text": "Optional. What changed after launch.", "source": "Required with a result: who measured it, how, and over what dates." },
+    "quote": { "text": "Optional. Their exact words.", "name": "Who said it", "role": "Their role" },
+    "image": { "file": "short-name.webp", "width": 2360, "height": 1220, "alt": "What the crop shows" }
+  },
+  "studies": []
+}
