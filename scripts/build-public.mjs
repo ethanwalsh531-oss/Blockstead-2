@@ -17,8 +17,11 @@ const home=preview
   .replace('<meta property="og:image" content="img/og-image.png">','<meta property="og:image" content="'+origin+'/img/og-image.png">');
 if(!home.includes(head)||!home.includes(origin+'/img/og-image.png'))throw new Error('Public homepage head was not updated.');
 await writeFile(file,home);
+// The questions page is public too.
+const more=new URL('questions.html',out);
+await writeFile(more,(await readFile(more,'utf8')).replace('<meta name="robots" content="noindex, nofollow, noarchive">','<link rel="canonical" href="'+origin+'/questions.html">'));
 await writeFile(new URL('robots.txt',out),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
-await writeFile(new URL('sitemap.xml',out),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>'+origin+'/</loc></url>\n</urlset>\n');
+await writeFile(new URL('sitemap.xml',out),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>'+origin+'/</loc></url>\n  <url><loc>'+origin+'/questions.html</loc></url>\n</urlset>\n');
 const headerPath=new URL('_headers',out);
 const headers=(await readFile(headerPath,'utf8')).replace(/^  X-Robots-Tag:.*\n/m,'');
 const noindex='\n  X-Robots-Tag: noindex, nofollow, noarchive\n';
