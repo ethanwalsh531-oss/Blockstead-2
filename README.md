@@ -12,6 +12,7 @@ A dependency-free static website for Blockstead, with two fictional example site
 | --- | --- |
 | `src/site.config.json` | The one place for prices, the pricing switch, the public inbox and payment links |
 | `src/index.html`, `src/site.css` | Homepage and shared styles |
+| `src/questions.html` | Questions owners ask |
 | `src/quote.js` | Quote form: checking, sending, received and problem states |
 | `src/reveal.js` | Logo reveal, once per visit |
 | `src/nav.js` | Closes the phone menu; copy-address button |
@@ -19,7 +20,6 @@ A dependency-free static website for Blockstead, with two fictional example site
 | `src/demos/porch-and-pipe/`, `src/demos/fieldline/` | The two example sites. Nothing typed there is sent. |
 | `worker/quote.mjs` | Server side of the quote form. Not deployed yet. |
 | `worker/wrangler.example.jsonc` | Example settings for it. Not active. |
-| `design/street.py`, `design/street-export.py` | The shopping street renders. Needs Blender's `bpy` |
 | `scripts/capture.mjs` | Retakes the homepage screenshots, share image and touch icon |
 | `scripts/test-mode/` | The test panel. Only `build:states` includes it. |
 | `design/`, `ASSETS.md` | Source of the rendered artwork, and where every asset came from |
@@ -64,7 +64,8 @@ After changing a demo, run `npm run build`, then `scripts/capture.mjs` with the 
 
 ## Rules worth keeping
 
-- Agency pages are pure white and black. `npm run verify` rejects any other color except the success green and the error reds.
+- Agency pages are white, black and one warm yellow, `--warm`. The yellow marks the way to a quote: the buttons and the form. `npm run verify` rejects any other color except the success green and the error red.
+- Work images are crops of the sites themselves, taken by `scripts/capture.mjs`. No mockup frames and no 3D scenes.
 - Company voice only. `npm run verify` rejects personal names and first-person singular.
 - Native scrolling only. The checks reject scroll effects and content that waits to be revealed.
 - Do not preload the web fonts. In Chrome that loses the visitor's place when they come back from an example site.

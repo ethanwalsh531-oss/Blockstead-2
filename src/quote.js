@@ -115,7 +115,6 @@
     done.hidden = true;
     request = null;
     form.reset();
-    letter();
     for (const name of names) show(name, '');
     set('ready', 'Send request', 'The form is ready for a new request.');
     field('name').focus();
@@ -130,22 +129,6 @@
   // Following a link to the form puts the keyboard there too.
   addEventListener('hashchange', () => { if (location.hash === '#quote') $('quote-title').focus({ preventScroll: true }); });
 
-  // The business name also goes on the empty shop's sign. It never leaves the page this way.
-  const signs = [...document.querySelectorAll('[data-sign]')];
-  const letter = () => {
-    const name = field('business').value.trim().replace(/\s+/g, ' ');
-    for (const sign of signs) {
-      sign.textContent = name || 'Your name here';
-      sign.style.removeProperty('font-size');
-      const room = sign.parentElement.clientWidth * .9, size = parseFloat(getComputedStyle(sign).fontSize);
-      if (room && sign.offsetWidth > room) sign.style.fontSize = Math.max(size * .42, size * room / sign.offsetWidth) + 'px';
-    }
-  };
-  field('business').addEventListener('input', letter);
-  addEventListener('resize', letter);
-  document.fonts?.ready.then(letter);
-
   form.reset();
   controls.disabled = false;
-  letter();
 })();
