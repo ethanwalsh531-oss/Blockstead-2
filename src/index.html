@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blockstead | Websites for independent businesses</title>
-<meta name="description" content="Blockstead designs, builds and maintains websites for independent businesses. See two working examples and request a quote.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Blockstead"><meta property="og:title" content="Blockstead | Websites for independent businesses"><meta property="og:description" content="We design, build and maintain websites that make it easy for customers to see your work and request a quote."><meta property="og:image" content="img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Blockstead: websites for independent businesses, above a white model street whose shopfronts are two example sites"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Blockstead designs, builds and maintains websites for independent businesses. Open two working examples, see what it costs and request a quote.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Blockstead"><meta property="og:title" content="Blockstead | Websites for independent businesses"><meta property="og:description" content="Websites that show the work, say where you go, and make it easy to ask for a quote."><meta property="og:image" content="img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Blockstead: websites for independent businesses, above a landscape designer’s website"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/touch-icon.png">
 <script src="reveal.js"></script>
@@ -17,141 +17,72 @@
   <div class="nav-inner">
     <a class="brand" href="index.html" aria-label="Blockstead home"><svg class="mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="9"/><g class="face-top"><path d="M8 23 32 10 56 23 32 36Z"/></g><g class="face-left"><path d="M8 23V43L32 56V36"/></g><g class="face-right"><path d="M56 23V43L32 56"/></g></svg><span class="word">blockstead</span></a>
     <div class="nav-end">
-      <nav class="nav-links" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a>{{#pricing}}<a href="#pricing">Pricing</a>{{/pricing}}</nav>
-      <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#work">Work</a><a href="#services">Services</a>{{#pricing}}<a href="#pricing">Pricing</a>{{/pricing}}<a href="#faq">Questions</a></nav></details>
+      <nav class="nav-links" aria-label="Main"><a href="#work">Work</a>{{#pricing}}<a href="#pricing">Pricing</a>{{/pricing}}<a href="questions.html">Questions</a></nav>
+      <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#work">Work</a>{{#pricing}}<a href="#pricing">Pricing</a>{{/pricing}}<a href="questions.html">Questions</a></nav></details>
       <a class="nav-cta" href="#quote">Request a quote</a>
     </div>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="hero" aria-labelledby="title">
-    <div class="shell intro">
-      <h1 id="title">Websites for independent businesses</h1>
-      <div class="intro-side">
-        <p class="lede">We design, build and maintain websites that make it easy for customers to see your work and request a quote.</p>
-        <p class="actions"><a class="button" href="#work">View our work</a><a class="link" href="#quote">Request a quote</a></p>
-      </div>
-    </div>
-    <div class="street">
-      <picture><source media="(max-width:700px)" srcset="img/street-day-phone.webp" width="1080" height="1102"><img src="img/street-day.webp" srcset="img/street-day-1440.webp 1440w, img/street-day.webp 2560w" sizes="100vw" width="2560" height="1208" fetchpriority="high" alt="A white scale model of a shopping street. Two of its shopfronts are the websites we built for Fieldline Outdoors and Porch &amp; Pipe. The shop between them is empty."></picture>
-      <a class="front front-fl" href="demos/fieldline/index.html" tabindex="-1" aria-hidden="true"></a>
-      <a class="front front-pp" href="demos/porch-and-pipe/index.html" tabindex="-1" aria-hidden="true"></a>
-      <ul class="plaques">
-        <li class="at-fl"><a href="demos/fieldline/index.html">Fieldline Outdoors</a><span>Example site for a landscape designer</span></li>
-        <li class="at-empty"><a href="#quote">This one’s empty</a><span>It could be yours</span></li>
-        <li class="at-pp"><a href="demos/porch-and-pipe/index.html">Porch &amp; Pipe</a><span>Example site for a plumber</span></li>
-      </ul>
+  <section class="opening shell" aria-labelledby="title">
+    <h1 id="title">We make websites for businesses that answer their own phone</h1>
+    <div class="offer">
+      <p>Plumbers, landscapers, bakers, barbers. Your site should show the work, say where you go, and make it easy to ask for a quote.{{#pricing}} Builds start at {{price:starter}}.{{/pricing}}</p>
+      <p class="actions"><a class="button" href="#quote">Request a quote</a><a class="link" href="#work">See the work</a></p>
     </div>
   </section>
 
-  <section class="work" id="work" aria-labelledby="work-title">
-    <div class="shell">
-      <div class="head"><h2 id="work-title">Selected work</h2><p>Both businesses are fictional. We built these sites as working concepts, so use them the way a customer would. Nothing you type is sent.</p></div>
-      <article class="case" id="fieldline">
-        <a class="pair-shot" href="demos/fieldline/index.html" tabindex="-1" aria-hidden="true"><img class="wide" src="img/fl-desk.webp" width="1600" height="1025" alt="" loading="lazy"><img class="tall" src="img/fl-phone.webp" width="780" height="1520" alt="" loading="lazy"></a>
-        <div class="case-copy"><h3>Fieldline Outdoors</h3><p>It’s hard to describe a garden you can’t picture yet. Three studies each show one difficult yard and the decision that solved it, and any of them can start a project brief.</p><a class="link" href="demos/fieldline/index.html">Explore site <span class="sr-only">for Fieldline Outdoors</span></a></div>
-      </article>
-      <article class="case flip" id="porch-and-pipe">
-        <a class="pair-shot" href="demos/porch-and-pipe/index.html" tabindex="-1" aria-hidden="true"><img class="wide" src="img/pp-desk.webp" width="1600" height="1025" alt="" loading="lazy"><img class="tall" src="img/pp-phone.webp" width="780" height="1520" alt="" loading="lazy"></a>
-        <div class="case-copy"><h3>Porch &amp; Pipe</h3><p>A homeowner with a leak has one hand free and no patience. The service area is on the first phone screen, and tapping a repair starts the request.</p><a class="link" href="demos/porch-and-pipe/index.html">Explore site <span class="sr-only">for Porch &amp; Pipe</span></a></div>
-      </article>
-    </div>
+  <section class="work" id="work" aria-label="Work">
+    {{studies}}<article class="project" id="fieldline">
+      <a class="crop" href="demos/fieldline/index.html" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/fl-courtyard-phone.webp" width="1170" height="1542"><img src="img/fl-courtyard.webp" srcset="img/fl-courtyard-1280.webp 1280w, img/fl-courtyard.webp 2360w" sizes="100vw" width="2360" height="1220" fetchpriority="high" alt=""></picture></a>
+      <div class="shell caption"><h2>Fieldline Outdoors</h2><p>Concept for a landscape designer. Yards are hard to picture, so each garden gets a problem, a decision and a plan with real dimensions.</p><a class="link" href="demos/fieldline/index.html">Open the site <span class="sr-only">for Fieldline Outdoors</span></a></div>
+    </article>
+    <p class="shell aside">Fieldline Outdoors and Porch &amp; Pipe are made up. The websites work. Open them on your phone and use them the way a customer would.</p>
+    <article class="project" id="porch-and-pipe">
+      <a class="crop two" href="demos/porch-and-pipe/index.html" tabindex="-1" aria-hidden="true"><img src="img/pp-first.webp" width="1170" height="1422" alt="" loading="lazy"><img src="img/pp-list.webp" width="1170" height="1422" alt="" loading="lazy"></a>
+      <div class="shell caption"><h2>Porch &amp; Pipe</h2><p>Concept for a plumber. Someone with a leak has one hand free, so the phone screen says where the plumber works, and one tap on the problem starts the request.</p><a class="link" href="demos/porch-and-pipe/index.html">Open the site <span class="sr-only">for Porch &amp; Pipe</span></a></div>
+    </article>
   </section>
 
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="shell split">
-      <h2 id="services-title">What we do</h2>
-      <div class="offers">
-        <article><h3>New websites</h3><p>One clear place for your services, service area, photos and contact details. We design the phone version first. You don’t need an existing site or a domain to start.</p></article>
-        <article><h3>Redesigns</h3><p>We keep what already works and fix what gets in a customer’s way. Someone with a leak should see that you cover their neighborhood, then ask for an estimate.</p></article>
-        <article><h3>Booking and payments</h3><p>We connect the tool you choose and test the whole path before launch. A customer can pick an open time instead of leaving a voicemail.{{#pricing}} This is part of Growth.{{/pricing}}</p></article>
-        <article><h3>Hosting and maintenance</h3><p>We keep the site running and make small changes, like new holiday hours. It’s optional. You can also take the site over at launch with a short handoff guide.</p></article>
-      </div>
-    </div>
-  </section>
-
-  {{#pricing}}<section class="section" id="pricing" aria-labelledby="pricing-title">
-    <div class="shell">
-      <div class="head"><h2 id="pricing-title">Pricing</h2><p>You buy the website once. Ongoing care is a separate monthly service, and it’s optional. Every project starts with a short call and a written scope.</p></div>
-      <!-- Prices and the showPricing switch live in src/site.config.json. -->
-      <div class="plans">
-        <article class="plan" aria-labelledby="plan-base">
-          <h3 id="plan-base">Base</h3>
-          <p class="plan-for">Best for a first website, or a fresh start for an old one.</p>
-          <p class="plan-price">{{figure:starter}} <span>one-time build</span></p>
-          <dl><div class="row"><dt>Pages</dt><dd>Up to 3, designed for phones first</dd></div><div class="row"><dt>Customer contact</dt><dd>Tap-to-call, email and directions buttons</dd></div><div class="row"><dt>Search and trust</dt><dd>Basic search setup and a link to your Google Business Profile</dd></div><div class="row"><dt>Changes</dt><dd>2 rounds</dd></div><div class="row"><dt>Usual timing</dt><dd>About 2 weeks once we have your content</dd></div></dl>
-          <a class="button quiet" href="#quote" data-topic="base">Ask about Base</a>
-        </article>
-        <article class="plan" aria-labelledby="plan-growth">
-          <h3 id="plan-growth">Growth</h3>
-          <p class="plan-for">Best for taking bookings, quotes or payments online.</p>
-          <p class="plan-price">{{figure:growth}} <span>one-time build</span></p>
-          <dl><div class="row"><dt>Pages</dt><dd>Up to 7, including service and service-area pages</dd></div><div class="row"><dt>Customer contact</dt><dd>Your booking, quote or payment tool, connected and tested</dd></div><div class="row"><dt>Search and trust</dt><dd>Your existing reviews and work photos featured</dd></div><div class="row"><dt>Changes</dt><dd>3 rounds</dd></div><div class="row"><dt>Usual timing</dt><dd>About 3 to 4 weeks once we have your content</dd></div></dl>
-          <a class="button quiet" href="#quote" data-topic="growth">Ask about Growth</a>
-        </article>
-      </div>
-      <article class="care" aria-labelledby="plan-care">
-        <div><h3 id="plan-care">Care</h3><p class="plan-price">{{figure:care}}<span>/month</span></p><p class="plan-for">Optional, after launch</p></div>
-        <ul><li>Hosting and a secure HTTPS connection</li><li>Up to 1 hour of small updates a month</li><li>Fixes if something on the site breaks</li><li>Replies within 2 business days</li></ul>
-        <a class="button quiet" href="#quote" data-topic="care">Ask about Care</a>
-      </article>
-      <p class="payment" id="payment">Website builds are paid in two halves: one to start, and one when you approve the finished site, before it goes live. Care is billed monthly, and you can cancel with 30 days’ notice.{{#payments}} Clients with a signed scope can use the <a href="pay.html">payment links</a>.{{/payments}}</p>
-    </div>
+  {{#pricing}}<section class="shell pricing" id="pricing" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">What it costs</h2>
+    <!-- Prices and the showPricing switch live in src/site.config.json. -->
+    <article class="plan"><h3 id="plan-base">Base</h3><p class="plan-price">{{figure:starter}}</p><div><p>A first website, or a fresh start for an old one. Up to 3 pages built for phones first, with tap-to-call, directions, basic search setup and a link to your Google Business Profile.</p><p class="terms">Two rounds of changes. About 2 weeks once we have your photos and text.</p></div><a class="link" href="#quote" data-topic="base">Ask about Base</a></article>
+    <article class="plan"><h3 id="plan-growth">Growth</h3><p class="plan-price">{{figure:growth}}</p><div><p>For taking bookings, quotes or payments online. Up to 7 pages, your booking, quote or payment tool connected and tested, and your reviews and work photos up front.</p><p class="terms">Three rounds of changes. About 3 to 4 weeks once we have your photos and text.</p></div><a class="link" href="#quote" data-topic="growth">Ask about Growth</a></article>
+    <article class="plan"><h3 id="plan-care">Care</h3><p class="plan-price">{{figure:care}}<span class="per">/month</span></p><div><p>Optional, after launch. Hosting, a secure connection, up to 1 hour of small updates a month, and fixes when something breaks.</p><p class="terms">Replies within 2 business days. Cancel with 30 days’ notice.</p></div><a class="link" href="#quote" data-topic="care">Ask about Care</a></article>
+    <p class="payment" id="payment">Builds are paid in halves: one to start, one when you approve the finished site.{{#payments}} Clients with a signed scope can use the <a href="pay.html">payment links</a>.{{/payments}}</p>
   </section>{{/pricing}}
 
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="shell">
-      <h2 id="how-title">How we work</h2>
-      <ol class="steps" id="process">
-        <li><h3>Understand the project</h3><p>A 30-minute call about what customers need from your site. Then we send a written scope to agree on before any work starts.</p></li>
-        <li><h3>Review a private preview</h3><p>You try the site on your own phone and send changes in writing. We test the links and customer paths before you decide.</p></li>
-        <li><h3>Launch or hand off</h3><p>Nothing goes live until you approve it. Then we look after the site, or you take over with the files and a guide.</p></li>
-      </ol>
-      <dl class="support" id="about">
-        <div><dt>It stays yours</dt><dd>The domain and hosting accounts are in your name. We work in them with access you can remove at any time.</dd></div>
-        <div><dt>Support in writing</dt><dd>Questions and changes go by email, so there’s a record. Care clients get a reply within 2 business days.</dd></div>
-        <div><dt>A free first look</dt><dd>Send us your current site and we’ll reply with a short list of what to fix first, whether or not you hire us.</dd></div>
-      </dl>
+  <section class="shell how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it goes</h2>
+    <div class="say" id="services">
+      <p id="process">We talk for 30 minutes, then send a written scope so we both know what’s in it and what it costs. You try a private preview on your own phone and tell us what to change. Nothing goes live until you say so.</p>
+      <p id="about">The domain and the hosting stay in your name, even if you leave us.</p>
+      <a class="link" id="faq" href="questions.html">Questions owners ask</a>
     </div>
   </section>
 
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="shell split">
-      <h2 id="faq-title">Questions owners ask</h2>
-      <div class="answers">
-        <article><h3>How long does a website take?</h3><p>A site of up to 3 pages is usually live about 2 weeks after your content and logins are in. A larger site usually takes 3 to 4 weeks. Waiting on photos and text is the most common delay, so the clock starts once those arrive.</p></article>
-        <article><h3>What do you need from me?</h3><p>A 30-minute call, your list of services and the areas you serve, your logo if you have one, a handful of real photos of your work, your hours, and access to your domain account.</p></article>
-        <article><h3>Can you use the domain I already have?</h3><p>Yes, and it stays in your name. If you don’t have one yet, you buy it in your own name and we help you set it up.</p></article>
-        <article><h3>How many changes can I ask for?</h3><p>Two rounds on a site of up to 3 pages, and three on a larger one. The number is in your written scope. Anything beyond it gets a separate quote before work starts.</p></article>
-        <article><h3>What isn’t part of monthly care?</h3><p>New pages, new features and redesigns. Those get a separate quote before any work starts.</p></article>
-        <article><h3>What happens after I request a quote?</h3><p>We read it and reply by email to set up a short call. There’s nothing to pay until you’ve agreed to a written scope.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="dark quote" id="quote" aria-labelledby="quote-title">
-    <div class="quote-grid">
-      <div class="shop"><div class="shop-in"><img src="img/shop-night.webp" width="1200" height="1500" alt="The empty shop at night, with its lights on and a blank sign over the awning." loading="lazy"><p class="sign" aria-hidden="true"><span data-sign>Your name here</span></p></div></div>
-      <div class="quote-side">
+  <section class="quote" id="quote" aria-labelledby="quote-title">
+    <div class="shell quote-grid">
       <div class="quote-copy" id="contact">
         <h2 id="quote-title" tabindex="-1">Request a quote</h2>
-        <p>Tell us about the business and what the site needs to do. A sentence or two is enough. Start with the name and we’ll put it on the sign.</p>
+        <p>Tell us what you do and what the website should do for you. A sentence or two is plenty. We’ll email back to set up a short call, and there’s nothing to pay until you’ve agreed to a written scope.</p>
         {{#inbox}}<p class="email-line">Or email us at <a class="address" href="mailto:{{email}}?subject=Quote%20request">{{email}}</a></p><p class="email-tools"><button type="button" class="copy" data-copy="{{email}}">Copy address</button><span role="status"></span></p>{{/inbox}}
-        {{^inbox}}<p class="setup" data-placeholder="inbox"><strong>Setup note, private preview.</strong> No company inbox is confirmed yet, so this form can’t deliver and no email address is shown. See “Turn on the quote form” in the README.</p>{{/inbox}}
+        {{^inbox}}<p class="setup" data-placeholder="inbox">Private preview: this form can’t deliver until a company inbox is confirmed. The steps are in the README.</p>{{/inbox}}
       </div>
       <form id="quote-form" novalidate aria-labelledby="quote-title">
         <fieldset id="quote-fields" disabled><legend class="sr-only">Quote request</legend>
-          <div class="field"><label for="q-business">Business name <span>Optional</span></label><input id="q-business" name="business" type="text" autocomplete="organization" maxlength="120" aria-describedby="q-business-error"><p class="error" id="q-business-error" hidden><b aria-hidden="true">!</b><span></span></p></div>
           <div class="pair">
             <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="q-name-error"><p class="error" id="q-name-error" hidden><b aria-hidden="true">!</b><span></span></p></div>
             <div class="field"><label for="q-email">Email for our reply</label><input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="q-email-error"><p class="error" id="q-email-error" hidden><b aria-hidden="true">!</b><span></span></p></div>
           </div>
           <div class="field"><label for="q-project">What do you need?</label><textarea id="q-project" name="project" rows="4" maxlength="3000" required aria-describedby="q-project-error"></textarea><p class="error" id="q-project-error" hidden><b aria-hidden="true">!</b><span></span></p></div>
           <div class="pair">
+            <div class="field"><label for="q-business">Business name <span>Optional</span></label><input id="q-business" name="business" type="text" autocomplete="organization" maxlength="120" aria-describedby="q-business-error"><p class="error" id="q-business-error" hidden><b aria-hidden="true">!</b><span></span></p></div>
             <div class="field"><label for="q-website">Current website <span>Optional</span></label><input id="q-website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" aria-describedby="q-website-error"><p class="error" id="q-website-error" hidden><b aria-hidden="true">!</b><span></span></p></div>
-            {{#pricing}}<div class="field"><label for="q-topic">Asking about <span>Optional</span></label><select id="q-topic" name="topic" aria-describedby="q-topic-error"><option value="">Not sure yet</option><option value="base">Base website, {{price:starter}}</option><option value="growth">Growth website, {{price:growth}}</option><option value="care">Care, {{price:care}} a month</option><option value="other">Something else</option></select><p class="error" id="q-topic-error" hidden><b aria-hidden="true">!</b><span></span></p></div>{{/pricing}}
           </div>
+          {{#pricing}}<div class="field"><label for="q-topic">Asking about <span>Optional</span></label><select id="q-topic" name="topic" aria-describedby="q-topic-error"><option value="">Not sure yet</option><option value="base">Base website, {{price:starter}}</option><option value="growth">Growth website, {{price:growth}}</option><option value="care">Care, {{price:care}} a month</option><option value="other">Something else</option></select><p class="error" id="q-topic-error" hidden><b aria-hidden="true">!</b><span></span></p></div>{{/pricing}}
           <div class="fax" aria-hidden="true"><label for="q-fax">Leave this empty</label><input id="q-fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
         </fieldset>
         <div class="problem" id="quote-problem" tabindex="-1" hidden><b aria-hidden="true">!</b><p><strong></strong> <span></span></p></div>
@@ -161,13 +92,11 @@
         <p class="sr-only" id="quote-live" role="status"></p>
         <noscript><p class="noscript">This form needs JavaScript.{{#inbox}} You can email us instead at the address above.{{/inbox}}</p></noscript>
       </form>
-      </div>
     </div>
   </section>
 
-  <div class="dark night" aria-hidden="true"><div class="night-in"><img src="img/street-night.webp" srcset="img/street-night-1440.webp 1440w, img/street-night.webp 2400w" sizes="(max-width:900px) 1000px, 100vw" width="2400" height="1132" alt="" loading="lazy"><p class="sign"><span data-sign>Your name here</span></p></div></div>
 </main>
 
-<footer class="footer"><div class="shell footer-inner"><a href="index.html" class="wordmark">blockstead</a><nav class="footer-links" aria-label="Footer"><a href="#how">How we work</a><a href="#faq">Questions</a>{{#payments}}<a href="pay.html">Payment links</a>{{/payments}}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#main">Back to top</a></nav></div></footer>
+<footer class="footer"><div class="shell footer-inner"><a href="index.html" class="wordmark">blockstead</a><nav class="footer-links" aria-label="Footer"><a href="questions.html">Questions</a>{{#payments}}<a href="pay.html">Payment links</a>{{/payments}}<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></footer>
 </body>
 </html>

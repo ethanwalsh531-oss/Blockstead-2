@@ -9,37 +9,30 @@ const img = new URL('../src/img/', import.meta.url);
 const app = await serveStatic();
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 const encoder = await browser.newPage();
-async function saveWebp(name, png, quality) {
-  const data = await encoder.evaluate(async ([src, q]) => {
+async function saveWebp(name, png, quality, width = 0) {
+  const data = await encoder.evaluate(async ([src, q, w]) => {
     const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode();
-    const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight;
-    c.getContext('2d').drawImage(i, 0, 0);
+    const c = document.createElement('canvas'); c.width = w || i.naturalWidth; c.height = Math.round(c.width * i.naturalHeight / i.naturalWidth);
+    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
     return { size: [c.width, c.height], url: c.toDataURL('image/webp', q) };
-  }, [png.toString('base64'), quality]);
+  }, [png.toString('base64'), quality, width]);
   const bytes = Buffer.from(data.url.split(',')[1], 'base64');
   await writeFile(new URL(name, img), bytes);
   console.log(name, data.size.join('x'), Math.round(bytes.length / 1024) + ' KB');
 }
 const at = (width, height, scale, phone = false) => ({ viewport: { width, height }, deviceScaleFactor: scale, reducedMotion: 'reduce', isMobile: phone, hasTouch: phone });
-const phone = at(390, 844, 2, true), desktop = at(1280, 900, 1.25);
-const request = async page => {
-  await page.getByRole('link', { name: 'Kitchen sink leaking' }).click();
-  await page.locator('#area').selectOption('Roxborough');
-  await page.locator('#notes').fill('Water appears under the cabinet when the faucet runs.');
-  await page.getByRole('button', { name: 'See my request' }).click();
-};
+const phone = at(390, 844, 3, true), desktop = at(1180, 900, 2);
 // Each shot starts at the top edge of `from` (or `above` px higher), so the crop follows the layout if it moves.
 const shots = [
-  { name: 'fl-desk.webp', demo: 'fieldline', view: desktop, from: '#courtyard', above: 28, height: 820 },
-  { name: 'fl-phone.webp', demo: 'fieldline', view: phone, from: '.masthead', height: 760 },
-  { name: 'pp-desk.webp', demo: 'porch-and-pipe', view: desktop, from: '.header', height: 820 },
-  { name: 'pp-phone.webp', demo: 'porch-and-pipe', view: phone, from: '#services', height: 760 },
+  { name: 'fl-courtyard.webp', small: ['fl-courtyard-1280.webp', 1280], demo: 'fieldline', view: desktop, from: '#courtyard', above: 40, height: 610 },
+  { name: 'fl-courtyard-phone.webp', demo: 'fieldline', view: phone, from: '#courtyard', height: 514 },
+  { name: 'pp-first.webp', demo: 'porch-and-pipe', view: phone, from: '.header', height: 474 },
+  { name: 'pp-list.webp', demo: 'porch-and-pipe', view: phone, from: '#services', above: -4, height: 474 },
 ];
-for (const { name, demo, view, from, height, above = 0, prepare } of shots) {
+for (const { name, small, demo, view, from, height, above = 0 } of shots) {
   const context = await browser.newContext(view);
   const page = await context.newPage();
   await page.goto(app.url + '/demos/' + demo + '/index.html');
-  if (prepare) await prepare(page);
   await page.evaluate(async () => {
     document.activeElement?.blur();
     for (const i of document.images) { i.loading = 'eager'; await i.decode().catch(() => {}); }
@@ -49,7 +42,9 @@ for (const { name, demo, view, from, height, above = 0, prepare } of shots) {
     scrollTo(0, 0);
   });
   const y = await page.locator(from).first().evaluate(e => e.getBoundingClientRect().top + scrollY);
-  await saveWebp(name, await page.screenshot({ fullPage: true, clip: { x: 0, y: y - above, width: view.viewport.width, height } }), .78);
+  const png = await page.screenshot({ fullPage: true, clip: { x: 0, y: y - above, width: view.viewport.width, height } });
+  await saveWebp(name, png, .8);
+  if (small) await saveWebp(small[0], png, .8, small[1]);
   await context.close();
 }
 const still = await browser.newPage({ viewport: { width: 1200, height: 630 } });

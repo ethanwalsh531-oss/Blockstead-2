@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { lstat, readFile } from 'node:fs/promises';
 import { serveStatic } from './serve-static.mjs';
 import { publicInbox } from './render.mjs';
+import { approvedStudies } from './case-studies.mjs';
+const studies=await approvedStudies(new URL('../src/',import.meta.url)),clientSites=studies.map(s=>s.url);
 const config=JSON.parse(await readFile(new URL('../src/site.config.json',import.meta.url),'utf8')),inbox=publicInbox(config.contact),pricing=config.showPricing!==false;
-const files=['index.html','pay.html','privacy.html','terms.html','demos/porch-and-pipe/index.html','demos/fieldline/index.html','404.html'];
+const files=['index.html','questions.html','pay.html','privacy.html','terms.html','demos/porch-and-pipe/index.html','demos/fieldline/index.html','404.html',...studies.map(s=>'work/'+s.slug+'.html')];
 const stripeHref=/^https:\/\/(buy|billing)\.stripe\.com\/[A-Za-z0-9_/-]+$/;
 const titles=new Set(), descriptions=new Set();
 const hrefPattern=/\b(?:href|src)="([^"]+)"/g;
@@ -20,9 +22,10 @@ for(const name of files) {
   assert.ok(title&&description,name+' needs a title and description');
   assert.ok(!titles.has(title)&&!descriptions.has(description),name+' title and description must be unique');
   titles.add(title);descriptions.add(description);
-  assert.doesNotMatch(text,/https?:\/\/(?!www\.w3\.org|(?:buy|billing)\.stripe\.com\/)|https?: |\/\/www\.(?!w3\.org)|https?:\/\/[^" ]+javascript:|<script[^>]*>(?!<)|test-mode\.js|\sonclick=/i,name);
+  assert.doesNotMatch(clientSites.reduce((t,u)=>t.replaceAll('href="'+u+'"',''),text),/https?:\/\/(?!www\.w3\.org|(?:buy|billing)\.stripe\.com\/)|https?: |\/\/www\.(?!w3\.org)|https?:\/\/[^" ]+javascript:|<script[^>]*>(?!<)|test-mode\.js|\sonclick=/i,name);
   for(const [_,to] of text.matchAll(hrefPattern)) {
     if(to.startsWith('https://')){
+      if(name.startsWith('work/')&&clientSites.includes(to))continue;
       assert.match(to,stripeHref,name+' -> '+to);
       continue;
     }
@@ -43,7 +46,7 @@ for(const name of ['demos/fieldline/planner.js','demos/porch-and-pipe/inquiry.js
   assert.match(js,/\.textContent\s*=/);
   assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|mailto:/);
 }
-const html = await readFile(new URL('index.html',dist),'utf8'), css = await readFile(new URL('site.css',dist),'utf8');
+const html = await readFile(new URL('index.html',dist),'utf8'), css = await readFile(new URL('site.css',dist),'utf8'), questions = await readFile(new URL('questions.html',dist),'utf8');
 if(pricing){
   for(const [plan,topic] of [['Base','base'],['Growth','growth'],['Care','care']]){
     assert.match(html,new RegExp('<h3 id="plan-'+topic+'">'+plan+'</h3>'),plan);
@@ -52,24 +55,24 @@ if(pricing){
   }
   assert.equal((html.match(/class="plan-price"/g)??[]).length,3);
 }
-for(const q of ['How long','What do you need from me','Can you use the domain','How many changes','What isn’t part of monthly care','What happens after'])assert.match(html,new RegExp('<h3>'+q),q);
+for(const q of ['How long','What do you need from me','Can you use the domain','How many changes','What isn’t part of monthly care','What happens after'])assert.match(questions,new RegExp('<h2>'+q),q);
 assert.equal((await readFile(new URL('404.html',dist),'utf8')).includes('/#work'),true);assert.match(html,/href="privacy\.html"/);assert.match(html,/href="terms\.html"/);
 for(const page of ['privacy.html','terms.html'])assert.match(await readFile(new URL(page,dist),'utf8'),/<p class="draft-banner"[^>]*><strong>Draft, needs review\.<\/strong>/,page);
 assert.match(await readFile(new URL('pay.html',dist),'utf8'),/id="links"/);
-await assert.rejects(lstat(new URL('site.config.json',dist)),'site.config.json must not be published');
+for(const f of ['site.config.json','case-studies.json','case-study.template.html'])await assert.rejects(lstat(new URL(f,dist)),f+' must not be published');
 // Company voice only: no personal name, address or first-person founder language anywhere a visitor or crawler can read.
 for(const name of [...files,'site.css','nav.js','quote.js','reveal.js','robots.txt','mark.svg','favicon.svg','demos/porch-and-pipe/inquiry.js','demos/fieldline/planner.js']){
   const text=await readFile(new URL(name,dist),'utf8');
   assert.doesNotMatch(text,/ethan|walsh/i,name+' names a person');
-  if(name.endsWith('.html')&&!name.startsWith('demos/'))assert.doesNotMatch(text.replace(/<div class="answers">[\s\S]*?<\/section>/g,s=>s.replace(/<h3>.*?<\/h3>/g,' ')).replace(/<[^>]+>/g,' '),/\b(I|I’m|I’ll|I’ve|my|founder)\b/,name+' uses first-person singular');
+  if(name.endsWith('.html')&&!name.startsWith('demos/'))assert.doesNotMatch(text.replace(/<blockquote>[\s\S]*?<\/blockquote>/g,' ').replace(/<div class="answers"[^>]*>[\s\S]*?<\/main>/g,s=>s.replace(/<h2>.*?<\/h2>/g,' ')).replace(/<[^>]+>/g,' '),/\b(I|I’m|I’ll|I’ve|my|founder)\b/,name+' uses first-person singular');
 }
-// Pure black and white on the agency pages: every neutral is a true gray, and the only colors are success and error feedback.
+// White, black and one warm color on the agency pages. Every neutral is a true gray; the rest is success and error feedback.
 for(const [hex] of css.matchAll(/#[0-9a-f]{3,8}\b/gi)){
   const h=hex.slice(1).toLowerCase(),[r,g,b]=h.length===3?[...h]:[h.slice(0,2),h.slice(2,4),h.slice(4,6)];
-  assert.ok(r===g&&g===b||['137a46','b3140a','ffb4ab'].includes(h),'Unexpected color '+hex);
+  assert.ok(r===g&&g===b||['ffb52e','137a46','8f1007'].includes(h),'Unexpected color '+hex);
 }
-assert.match(css,/--white:#fff;--black:#000/);
-for(const page of ['index.html','pay.html','privacy.html','terms.html'])assert.match(await readFile(new URL(page,dist),'utf8'),/name="theme-color" content="#ffffff"/);
+assert.match(css,/--white:#fff;--black:#000;--warm:#ffb52e/);
+for(const page of ['index.html','questions.html','pay.html','privacy.html','terms.html'])assert.match(await readFile(new URL(page,dist),'utf8'),/name="theme-color" content="#ffffff"/);
 assert.match(css,/prefers-reduced-motion\s*:\s*reduce[^\n]*animation\s*:\s*none/);
 // Native scrolling only: no scroll scenes, scroll listeners, snapping or content hidden until revealed.
 const demos=['demos/porch-and-pipe/','demos/fieldline/'];
@@ -101,13 +104,13 @@ for(const page of files){
 assert.match(css,/prefers-reduced-transparency:reduce[\s\S]*?backdrop-filter:none/);
 assert.match(css,/forced-colors:active[\s\S]*?background:Canvas/);
 // Both demos are linked directly from the work section, and every old anchor still resolves.
-const workSection=html.slice(html.indexOf('id="work"'),html.indexOf('id="services"'));
+const workSection=html.slice(html.indexOf('id="work"'),html.indexOf('id="how"'));
 for(const [demo,spot] of [[demos[0],'porch-and-pipe'],[demos[1],'fieldline']]){
   assert.ok(workSection.includes('id="'+spot+'"'),spot);
   assert.ok(workSection.includes('href="'+demo+'index.html"'),demo);
   assert.match(await readFile(new URL(demo+'index.html',dist),'utf8'),new RegExp('href="\\.\\./\\.\\./index\\.html#'+spot+'"[\\s\\S]*fictional','i'),demo);
 }
-for(const [page,ids] of [['index.html',['main','title','work','services',...(pricing?['pricing','payment']:[]),'process','about','faq','contact','quote']],[demos[0]+'index.html',['services','neighborhoods','inquiry']],[demos[1]+'index.html',['services','planner']]]){
+for(const [page,ids] of [['index.html',['main','title','work','services',...(pricing?['pricing','payment']:[]),'process','about','faq','contact','quote']],['questions.html',['faq']],[demos[0]+'index.html',['services','neighborhoods','inquiry']],[demos[1]+'index.html',['services','planner']]]){
   const text=await readFile(new URL(page,dist),'utf8');
   for(const id of ids)assert.equal((text.match(new RegExp('id="'+id+'"','g'))??[]).length,1,page+' #'+id);
 }
@@ -115,7 +118,7 @@ if(inbox)assert.ok(html.includes('>'+inbox+'</a>'),'The email address stays visi
 else assert.match(html,/data-placeholder="inbox"/,'The preview says plainly that no inbox is set');
 const app=await serveStatic();
 try{
-  for(const [path,status] of [['/',200],['/robots.txt',200],['/site.css',200],['/demos/porch-and-pipe/index.html',200],['/demos/fieldline/index.html',200],['/pay.html',200],['/privacy.html',200],['/terms.html',200],['/img/og-image.png',200],['/does-not-exist',404],['/_headers',404],['/fonts/blockstead-sans.woff2',200],['/nav.js',200],['/quote.js',200],['/reveal.js',200],['/favicon.svg',200],['/test-mode.js',404],['/site.config.json',404]]){
+  for(const [path,status] of [['/',200],['/robots.txt',200],['/site.css',200],['/demos/porch-and-pipe/index.html',200],['/demos/fieldline/index.html',200],['/pay.html',200],['/privacy.html',200],['/terms.html',200],['/img/og-image.png',200],['/does-not-exist',404],['/_headers',404],['/fonts/young-serif.woff2',200],['/fonts/hedvig-letters-sans.woff2',200],['/questions.html',200],['/nav.js',200],['/quote.js',200],['/reveal.js',200],['/favicon.svg',200],['/test-mode.js',404],['/site.config.json',404]]){
     const response=await fetch(app.url+path);
     assert.equal(response.status,status,path);
     for(const h of ['content-security-policy','x-content-type-options','referrer-policy','permissions-policy','x-frame-options','x-robots-tag']) assert.ok(response.headers.get(h),path+' '+h);

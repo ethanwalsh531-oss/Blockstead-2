@@ -56,7 +56,7 @@ const top=(page,selector)=>page.locator(selector).evaluate(e=>e.getBoundingClien
 async function overflow(page,label){
   const wide=await page.evaluate(()=>{
     const w=document.documentElement.clientWidth;
-    const clipped=[...document.querySelectorAll('h1,h2,h3,p,a,button,label,dd,dt,li,summary')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&!e.closest('.skip,.sr-only,details:not([open]) > :not(summary),.fax')&&(r.right>w+1||r.left<-1||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')&&!e.closest('.sign,.night');}).map(e=>e.tagName+' '+e.textContent.trim().slice(0,30));
+    const clipped=[...document.querySelectorAll('h1,h2,h3,p,a,button,label,dd,dt,li,summary')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&!e.closest('.skip,.sr-only,details:not([open]) > :not(summary),.fax')&&(r.right>w+1||r.left<-1||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline');}).map(e=>e.tagName+' '+e.textContent.trim().slice(0,30));
     return {scroll:document.documentElement.scrollWidth-w,clipped};
   });
   if(wide.scroll>0||wide.clipped.length)problems.push(label+': '+wide.scroll+' px sideways, clipped '+wide.clipped.join(' | '));
@@ -66,7 +66,7 @@ try{
   report.browser=browser.version();
 
   // Layout: every experience at every width, plus a short laptop, 200% zoom (1280 px window) and the support pages.
-  for(const [name,path] of [...Object.entries(pages),['pay','/pay.html'],['privacy','/privacy.html'],['terms','/terms.html'],['missing','/does-not-exist']]){
+  for(const [name,path] of [...Object.entries(pages),['questions','/questions.html'],['pay','/pay.html'],['privacy','/privacy.html'],['terms','/terms.html'],['missing','/does-not-exist']]){
     for(const [width,height] of [[320,640],[390,844],[768,1024],[1024,768],[1280,620],[1440,900],[1920,1080],[640,360]]){
       const page=await browser.newPage({viewport:{width,height}});const errors=failures(page);
       await page.goto(app.url+path);
@@ -121,13 +121,17 @@ const swipe=async()=>{
   {
     const page=await browser.newPage({viewport:{width:1440,height:900}});const errors=failures(page);
     await page.goto(app.url+HOME);await keyboard(page);
-    for(const [link,id] of [['Work','work'],['Services','services'],['Pricing','pricing'],['Request a quote','quote']]){
+    for(const [link,id] of [['Pricing','pricing'],['Request a quote','quote']]){
       await page.locator('.nav').getByRole('link',{name:link,exact:true}).click();await pause(120);
       const nav=await page.locator('.nav').evaluate(e=>e.getBoundingClientRect().bottom);
       const heading=await top(page,'#'+id+' h2');
       assert.ok(heading>=nav&&heading<900,id+' heading clears the navigation');
     }
-    assert.equal(await page.locator('.answers article p:visible').count(),6,'Every answer is open');
+    await page.locator('.nav').getByRole('link',{name:'Work',exact:true}).click();await pause(120);
+    const crop=await page.locator('.crop').first().boundingBox();assert.ok(crop.y>=60&&crop.y<100&&crop.width>=1424,'Work opens on a full-width crop ('+crop.y+')');
+    await page.locator('.nav').getByRole('link',{name:'Questions'}).click();await page.waitForURL('**/questions.html');
+    assert.equal(await page.locator('.answers article p:visible').count(),9,'Every answer is open');
+    await page.locator('main').getByRole('link',{name:'Ask us in the quote form'}).click();await page.waitForURL('**/index.html#quote');
     // Every focusable element is outlined and never under the navigation bar when tabbed to.
     await page.goto(app.url+HOME);
     for(let i=0;i<60;i++){
@@ -178,10 +182,6 @@ const swipe=async()=>{
     await page.locator('#q-name').fill('Dana Reed');
     for(const [name,value] of [['Ask about Base','base'],['Ask about Growth','growth'],['Ask about Care','care']]){await page.getByRole('link',{name}).click();assert.equal(await page.locator('#q-topic').inputValue(),value);assert.equal(await page.evaluate(()=>location.hash),'#quote');assert.equal(await page.locator('#q-name').inputValue(),'Dana Reed');}
     await page.locator('#q-topic').selectOption('growth');
-    // The empty shop's sign shows the business name as plain text, always fits, and goes back when cleared.
-    for(const name of ['Reed Bakery','<b>Dana & Daughters Family Bakery of Mount Airy</b>']){await page.locator('#q-business').fill(name);for(const sign of await page.locator('[data-sign]').all()){assert.equal(await sign.textContent(),name);assert.equal(await sign.locator('b').count(),0);}}
-    await page.locator('#q-business').fill('Reed Bakery & Coffee');assert.ok(await page.locator('.shop [data-sign]').evaluate(e=>e.offsetWidth<=e.parentElement.clientWidth),'The name fits its sign');
-    await page.locator('#q-business').fill('');assert.equal(await page.locator('.shop [data-sign]').textContent(),'Your name here');
     // Nothing complains while someone is still typing; errors come on leaving a field or sending, then clear on the next keystroke.
     await page.locator('#q-email').pressSequentially('dana@');assert.equal(await page.locator('#q-email-error').isVisible(),false);
     await page.locator('#q-project').focus();assert.equal(await page.locator('#q-email-error').isVisible(),true);
@@ -230,7 +230,7 @@ const swipe=async()=>{
   // Porch & Pipe: service area, prefill, edit, untrusted text, reset, refresh, Back.
   {
     const page=await browser.newPage({viewport:{width:375,height:667},hasTouch:true});const errors=failures(page);
-    await page.goto(app.url+HOME);await page.getByRole('link',{name:'Explore site for Porch & Pipe'}).click();await page.waitForURL('**/porch-and-pipe/index.html');
+    await page.goto(app.url+HOME);await page.getByRole('link',{name:'Open the site for Porch & Pipe'}).click();await page.waitForURL('**/porch-and-pipe/index.html');
     assert.ok(await page.locator('.covers').evaluate(e=>e.getBoundingClientRect().top<innerHeight),'Service area starts on the first phone screen');
     const network=[];page.on('request',r=>{if(!r.url().endsWith('/mark.svg'))network.push(r.method()+' '+r.url());}); // Chrome re-reads the tab icon after an in-page link
     await page.getByRole('button',{name:'See my request'}).click();
@@ -269,7 +269,7 @@ const swipe=async()=>{
   // Fieldline: inspiration, brief, back, edit, reset, browser Back.
   {
     const page=await browser.newPage({viewport:{width:390,height:844}});const errors=failures(page);
-    await page.goto(app.url+HOME);await page.getByRole('link',{name:'Explore site for Fieldline Outdoors'}).click();await page.waitForURL('**/fieldline/index.html');
+    await page.goto(app.url+HOME);await page.getByRole('link',{name:'Open the site for Fieldline Outdoors'}).click();await page.waitForURL('**/fieldline/index.html');
     await page.locator('#terraces summary').click();assert.equal(await page.locator('#terraces .plan').isVisible(),true);
     await page.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode();}});
     const network=[];page.on('request',r=>{if(!r.url().endsWith('/mark.svg'))network.push(r.method()+' '+r.url());}); // Chrome re-reads the tab icon after an in-page link
@@ -285,8 +285,8 @@ const swipe=async()=>{
     await page.getByRole('button',{name:'Write my brief'}).click();await page.getByRole('button',{name:'Start over'}).click();
     assert.equal(await page.locator('#priority').inputValue(),'');assert.equal(await page.locator('#space').inputValue(),'');
     assert.deepEqual(network,[]);
-    await page.goto(app.url+HOME+'#work');await page.getByRole('link',{name:'Explore site for Fieldline Outdoors'}).click();await page.waitForURL('**/fieldline/index.html');
-    await page.goBack();await pause(300);assert.ok(await page.getByRole('link',{name:'Explore site for Fieldline Outdoors'}).evaluate(e=>{const r=e.getBoundingClientRect();return r.top>0&&r.top<innerHeight;}),'Browser Back returns to the same place');
+    await page.goto(app.url+HOME+'#work');await page.getByRole('link',{name:'Open the site for Fieldline Outdoors'}).click();await page.waitForURL('**/fieldline/index.html');
+    await page.goBack();await pause(300);assert.ok(await page.getByRole('link',{name:'Open the site for Fieldline Outdoors'}).evaluate(e=>{const r=e.getBoundingClientRect();return r.top>0&&r.top<innerHeight;}),'Browser Back returns to the same place');
     assert.deepEqual(errors,[]);await page.close();report.flows.fieldlineBrief=true;
   }
   report.flows.requestsDuringDemoForms=0;
@@ -308,8 +308,8 @@ const swipe=async()=>{
     const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
     await page.goto(app.url+HOME);
     assert.equal(await page.evaluate(()=>[...document.querySelectorAll('*')].some(e=>getComputedStyle(e).transitionDuration.split(',').some(t=>parseFloat(t)>0)||getComputedStyle(e).animationName!=='none')),false);
-    // Pure white and black, sampled from the rendered page.
-    assert.deepEqual(await page.evaluate(()=>['html','body','#work','#how','#quote','.night','.footer'].map(q=>getComputedStyle(document.querySelector(q)).backgroundColor)),['rgb(255, 255, 255)','rgb(255, 255, 255)','rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)']);
+    // White, with one warm field at the end, sampled from the rendered page.
+    assert.deepEqual(await page.evaluate(()=>['html','body','#work','#how','#quote','.footer'].map(q=>getComputedStyle(document.querySelector(q)).backgroundColor)),['rgb(255, 255, 255)','rgb(255, 255, 255)','rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)','rgb(255, 181, 46)','rgb(255, 181, 46)']);
     assert.match(await page.locator('.nav').evaluate(e=>getComputedStyle(e).backdropFilter),/blur/);
     const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value:'reduce'}]});
     assert.deepEqual(await page.locator('.nav').evaluate(e=>[getComputedStyle(e).backdropFilter,getComputedStyle(e).backgroundColor]),['none','rgb(255, 255, 255)']);
@@ -319,7 +319,7 @@ const swipe=async()=>{
   }
 
   // Accessibility scan and review screenshots.
-  for(const [name,path] of [...Object.entries(pages),['pay','/pay.html'],['privacy','/privacy.html'],['missing','/does-not-exist']])for(const [size,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
+  for(const [name,path] of [...Object.entries(pages),['questions','/questions.html'],['pay','/pay.html'],['privacy','/privacy.html'],['missing','/does-not-exist']])for(const [size,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
     const page=await browser.newPage({viewport});await page.goto(app.url+path);
     await page.evaluate(async()=>{for(const d of document.querySelectorAll('details:not(.menu)'))d.open=true;for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{});}});
     await audit(page,name+'-'+size);
@@ -330,7 +330,7 @@ const swipe=async()=>{
   // The unpacked folder also works from disk.
   {
     const page=await browser.newPage({viewport:{width:390,height:844}});await page.goto(new URL('../dist/index.html',import.meta.url).href);
-    await page.getByRole('link',{name:'Explore site for Porch & Pipe'}).click();await page.waitForURL('**/porch-and-pipe/index.html');
+    await page.getByRole('link',{name:'Open the site for Porch & Pipe'}).click();await page.waitForURL('**/porch-and-pipe/index.html');
     await page.getByRole('link',{name:'No hot water'}).click();await page.locator('#area').selectOption('Germantown');await page.getByRole('button',{name:'See my request'}).click();
     assert.equal(await page.locator('#preview-line').textContent(),'No hot water in Germantown.');
     await page.close();report.flows.offlineFilePreview=true;

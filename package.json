@@ -13,7 +13,8 @@
     "preview:states": "npm run build:states && node scripts/preview.mjs dist-states",
     "test": "node scripts/verify.mjs",
     "test:form": "node scripts/test-quote.mjs",
-    "verify": "npm run build && npm test && npm run test:form",
+    "test:work": "node scripts/test-case-studies.mjs",
+    "verify": "npm run build && npm test && npm run test:form && npm run test:work",
     "build:public": "node scripts/build-public.mjs",
     "verify:public": "npm run build:public && node scripts/verify-public.mjs",
     "check:launch": "node scripts/check-launch.mjs"

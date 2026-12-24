@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23T03:08:32.438Z",
+  "date": "2026-12-24T01:06:00.690Z",
   "browser": "159.0.8154.112",
   "axe": {
     "quote-errors": {
@@ -16,9 +16,7 @@
     },
     "quote-received": {
       "violations": [],
-      "manualReviewItems": [
-        "color-contrast"
-      ]
+      "manualReviewItems": []
     },
     "porch-summary": {
       "violations": [],
@@ -36,15 +34,11 @@
     },
     "home-desktop": {
       "violations": [],
-      "manualReviewItems": [
-        "color-contrast"
-      ]
+      "manualReviewItems": []
     },
     "home-mobile": {
       "violations": [],
-      "manualReviewItems": [
-        "color-contrast"
-      ]
+      "manualReviewItems": []
     },
     "porch-desktop": {
       "violations": [],
@@ -63,6 +57,14 @@
       "manualReviewItems": []
     },
     "fieldline-mobile": {
+      "violations": [],
+      "manualReviewItems": []
+    },
+    "questions-desktop": {
+      "violations": [],
+      "manualReviewItems": []
+    },
+    "questions-mobile": {
       "violations": [],
       "manualReviewItems": []
     },
@@ -95,6 +97,7 @@
     "home": "no overflow, clipped text, console errors or external requests at 320, 390, 640, 768, 1024, 1280, 1440 and 1920 px",
     "porch": "no overflow, clipped text, console errors or external requests at 320, 390, 640, 768, 1024, 1280, 1440 and 1920 px",
     "fieldline": "no overflow, clipped text, console errors or external requests at 320, 390, 640, 768, 1024, 1280, 1440 and 1920 px",
+    "questions": "no overflow, clipped text, console errors or external requests at 320, 390, 640, 768, 1024, 1280, 1440 and 1920 px",
     "pay": "no overflow, clipped text, console errors or external requests at 320, 390, 640, 768, 1024, 1280, 1440 and 1920 px",
     "privacy": "no overflow, clipped text, console errors or external requests at 320, 390, 640, 768, 1024, 1280, 1440 and 1920 px",
     "terms": "no overflow, clipped text, console errors or external requests at 320, 390, 640, 768, 1024, 1280, 1440 and 1920 px",
@@ -102,10 +105,10 @@
   },
   "scrolling": {
     "homeDesktop": {
-      "screens": 10.2
+      "screens": 5.8
     },
     "home": {
-      "mobileScreens": 13.7
+      "mobileScreens": 6.8
     },
     "porchDesktop": {
       "screens": 3.9
@@ -119,7 +122,7 @@
     "fieldline": {
       "mobileScreens": 6.9
     },
-    "fastSwipesToFooter": 3
+    "fastSwipesToFooter": 4
   },
   "flows": {
     "homepage": true,
@@ -147,23 +150,11 @@
         "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
-        "seo": 58,
-        "lcpMs": 1729,
+        "seo": 54,
+        "lcpMs": 955,
         "cls": 0,
         "tbtMs": 0,
-        "kilobytes": 266,
-        "formFactor": "mobile",
-        "throttlingMethod": "simulate"
-      },
-      {
-        "performance": 99,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 58,
-        "lcpMs": 1805,
-        "cls": 0,
-        "tbtMs": 0,
-        "kilobytes": 266,
+        "kilobytes": 326,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
       },
@@ -171,11 +162,23 @@
         "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
-        "seo": 58,
-        "lcpMs": 1813,
+        "seo": 54,
+        "lcpMs": 950,
         "cls": 0,
         "tbtMs": 0,
-        "kilobytes": 266,
+        "kilobytes": 326,
+        "formFactor": "mobile",
+        "throttlingMethod": "simulate"
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 54,
+        "lcpMs": 956,
+        "cls": 0,
+        "tbtMs": 0,
+        "kilobytes": 326,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
       }
@@ -186,9 +189,9 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 1129,
+        "lcpMs": 1140,
         "cls": 0.001,
-        "tbtMs": 7,
+        "tbtMs": 19,
         "kilobytes": 82,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
@@ -198,7 +201,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 1286,
+        "lcpMs": 1132,
         "cls": 0.001,
         "tbtMs": 0,
         "kilobytes": 82,
@@ -210,9 +213,9 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 1129,
+        "lcpMs": 1128,
         "cls": 0.001,
-        "tbtMs": 0,
+        "tbtMs": 4,
         "kilobytes": 82,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
@@ -226,7 +229,7 @@
         "seo": 58,
         "lcpMs": 2181,
         "cls": 0,
-        "tbtMs": 0,
+        "tbtMs": 3,
         "kilobytes": 558,
         "formFactor": "mobile",
         "throttlingMethod": "simulate"
@@ -236,7 +239,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 2181,
+        "lcpMs": 2182,
         "cls": 0,
         "tbtMs": 0,
         "kilobytes": 558,
@@ -248,7 +251,7 @@
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 58,
-        "lcpMs": 2181,
+        "lcpMs": 2194,
         "cls": 0,
         "tbtMs": 0,
         "kilobytes": 558,
